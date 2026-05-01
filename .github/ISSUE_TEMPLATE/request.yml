@@ -1,0 +1,52 @@
+name: Dataset request
+description: Suggest a directory or job board to scrape into a structured dataset
+title: "[Request] {source site name}"
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Filling this out makes it much faster to
+        evaluate. Vote on existing requests with a 👍 reaction before
+        submitting a new one — chances are someone has already requested it.
+  - type: input
+    id: source
+    attributes:
+      label: Source site
+      description: The directory, job board, or marketplace you want scraped.
+      placeholder: e.g. https://www.examplelicensing.gov
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What data do you want?
+      description: List the fields you'd actually use. Be specific — e.g. "license number, license type, status, issue date, expiration date, licensee name, mailing address."
+      placeholder: |
+        - field 1
+        - field 2
+    validations:
+      required: true
+  - type: dropdown
+    id: buyers
+    attributes:
+      label: Who would buy this dataset?
+      description: Helps me gauge market size.
+      options:
+        - Sales / lead-gen teams
+        - Recruiting / staffing
+        - Insurance / compliance
+        - Real estate / proptech
+        - Legal / litigation
+        - Researchers / journalists / academics
+        - I'm building a product around it
+        - Other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Anti-bot measures you've noticed, login walls, rate limits, related Apify Actors that already exist, willingness-to-pay, etc.
+    validations:
+      required: false
